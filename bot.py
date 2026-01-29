@@ -1,6 +1,6 @@
 """
 Discord Bot - 냠냠 디스코드 봇
-TTS, 사이퍼즈 랜덤픽, 투표, 주사위 기능을 제공합니다.
+사이퍼즈 랜덤픽, 투표, 주사위 기능을 제공합니다.
 """
 
 import asyncio
@@ -29,13 +29,12 @@ logger = logging.getLogger('discord_bot')
 # 봇 인텐트 설정
 intents = discord.Intents.default()
 intents.message_content = True
-intents.voice_states = True
 
 # 봇 인스턴스 생성
 bot = commands.Bot(
     command_prefix='!',
     intents=intents,
-    description='냠냠 디스코드 봇 - TTS, 사이퍼즈, 투표, 주사위'
+    description='냠냠 디스코드 봇 - 사이퍼즈, 투표, 주사위'
 )
 
 # 테마 컬러 (Discord Blurple)
@@ -79,7 +78,7 @@ async def on_command_error(ctx: commands.Context, error: commands.CommandError):
 
 async def load_cogs():
     """Cog 모듈 로드"""
-    cog_files = ['tts', 'cyphers', 'poll', 'dice']
+    cog_files = ['cyphers', 'poll', 'dice']
     
     for cog in cog_files:
         try:

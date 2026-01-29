@@ -1,20 +1,15 @@
-# Fly.io 설정 파일
-# 앱 이름은 `flyctl launch` 시 자동 생성됩니다
+# fly.toml app configuration file generated for nyam-discord-bot on 2026-01-28T16:31:58+09:00
+#
+# See https://fly.io/docs/reference/configuration/ for information about how to use this file.
+#
 
-app = "nyam-discord-bot"
-primary_region = "nrt"  # 도쿄 (한국에서 가장 가까움)
+app = 'nyam-discord-bot'
+primary_region = 'nrt'
 
 [build]
-  dockerfile = "Dockerfile"
-
-[env]
-  # 환경변수는 flyctl secrets로 설정
-  # DISCORD_TOKEN은 secrets로 설정해야 합니다
-
-# Discord 봇은 HTTP 서비스가 아니므로 서비스 섹션 불필요
-# 프로세스만 실행되면 됨
+  dockerfile = 'Dockerfile'
 
 [[vm]]
-  memory = "256mb"
-  cpu_kind = "shared"
+  memory = '256mb'
   cpus = 1
+  memory_mb = 256
